@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instaladores de Software - Ivan TEW</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="styles-instaladores.css">
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-trail"></div>
+    
+    <!-- Partículas de fondo -->
+    <div class="particles-container"></div>
+    
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top">
+        <div class="container">
+            <a class="navbar-brand cyber-brand" href="index.html">
+                <i class="fas fa-download me-2"></i>INSTALADORES TEW
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="laboratorios.html">
+                            <i class="fas fa-flask me-1"></i>Laboratorios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link active" href="instaladores.html">
+                            <i class="fas fa-download me-1"></i>Instaladores
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="proyectos.html">
+                            <i class="fas fa-code me-1"></i>Proyectos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="videos.html">
+                            <i class="fas fa-video me-1"></i>Videos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="cyber-grid"></div>
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">INSTALADORES DE SOFTWARE</h1>
+                    <p class="hero-description">Descarga herramientas profesionales de desarrollo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <div class="container-fluid section-padding">
+        <div class="row">
+            <!-- Sidebar Izquierdo -->
+            <div class="col-lg-2 left-sidebar">
+                <div class="sidebar-content">
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-plus me-2"></i>Subir Instalador
+                    </h5>
+                    <div id="installerDropZone" class="drop-zone-small text-center p-3 mb-3">
+                        <i class="fas fa-upload" style="font-size: 2rem; color: var(--installer-primary); opacity: 0.7;"></i>
+                        <p class="cyber-text mt-2" style="font-size: 0.9rem;">Arrastra instaladores aquí</p>
+                        <button class="btn cyber-btn-sm cyber-btn-primary" onclick="addInstaller()">
+                            <i class="fas fa-plus me-1"></i>Subir
+                        </button>
+                        <input type="file" id="installerInput" accept=".exe,.msi,.dmg,.deb,.rpm,.pkg,.zip,.rar" style="display: none;">
+                    </div>
+                    
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-filter me-2"></i>Categorías
+                    </h5>
+                    <div class="category-filters d-flex flex-column gap-2">
+                        <button class="btn cyber-btn-sm cyber-btn-outline active" onclick="filterSoftware('all')">
+                            <i class="fas fa-th me-2"></i>Todos
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterSoftware('development')">
+                            <i class="fas fa-code me-2"></i>Desarrollo
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterSoftware('design')">
+                            <i class="fas fa-paint-brush me-2"></i>Diseño
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterSoftware('system')">
+                            <i class="fas fa-cog me-2"></i>Sistema
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido Central -->
+            <div class="col-lg-8">
+                <!-- Grid de instaladores -->
+                <div id="installerGrid" class="row">
+                    <!-- Los instaladores se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Sidebar Derecho -->
+            <div class="col-lg-2 right-sidebar">
+                <div class="sidebar-content">
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-info-circle me-2"></i>Información
+                    </h5>
+                    <div class="cyber-card p-3">
+                        <p class="cyber-text" style="font-size: 0.9rem;">
+                            Sube tus instaladores de software para que tus clientes puedan descargarlos fácilmente.
+                        </p>
+                        <p class="cyber-text" style="font-size: 0.9rem;">
+                            Formatos soportados: .exe, .msi, .dmg, .deb, .rpm, .pkg, .zip, .rar
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para editar instalador -->
+    <div class="modal fade cyber-modal" id="editInstallerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title cyber-title">Editar Instalador</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label cyber-text">Nombre</label>
+                        <input type="text" class="form-control cyber-input" id="editInstallerName">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label cyber-text">Descripción</label>
+                        <textarea class="form-control cyber-input" id="editInstallerDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label cyber-text">Versión</label>
+                        <input type="text" class="form-control cyber-input" id="editInstallerVersion">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label cyber-text">Categoría</label>
+                        <select class="form-control cyber-input" id="editInstallerCategory">
+                            <option value="development">Desarrollo</option>
+                            <option value="design">Diseño</option>
+                            <option value="system">Sistema</option>
+                            <option value="general">General</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn cyber-btn-outline" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn cyber-btn-primary" onclick="saveInstallerChanges()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Ivan TEW. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript principal -->
+    <script src="main-script.js"></script>
+</body>
+</html>

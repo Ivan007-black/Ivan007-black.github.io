@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Proyectos - Ivan TEW</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="styles-proyectos.css">
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-trail"></div>
+    
+    <!-- Partículas de fondo -->
+    <div class="particles-container"></div>
+    
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top">
+        <div class="container">
+            <a class="navbar-brand cyber-brand" href="index.html">
+                <i class="fas fa-code me-2"></i>PROYECTOS TEW
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="laboratorios.html">
+                            <i class="fas fa-flask me-1"></i>Laboratorios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="instaladores.html">
+                            <i class="fas fa-download me-1"></i>Instaladores
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link active" href="proyectos.html">
+                            <i class="fas fa-code me-1"></i>Proyectos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="videos.html">
+                            <i class="fas fa-video me-1"></i>Videos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="cyber-grid"></div>
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">MIS PROYECTOS</h1>
+                    <p class="hero-description">Códigos, diagramas y desarrollos tecnológicos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <div class="container-fluid section-padding">
+        <div class="row">
+            <!-- Sidebar Izquierdo -->
+            <div class="col-lg-2 left-sidebar">
+                <div class="sidebar-content">
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-plus me-2"></i>Subir Proyecto
+                    </h5>
+                    <div id="projectDropZone" class="drop-zone-small text-center p-3 mb-3">
+                        <i class="fas fa-upload" style="font-size: 2rem; color: var(--project-primary); opacity: 0.7;"></i>
+                        <p class="cyber-text mt-2" style="font-size: 0.9rem;">Arrastra proyectos aquí</p>
+                        <button class="btn cyber-btn-sm cyber-btn-primary" onclick="addProject()">
+                            <i class="fas fa-plus me-1"></i>Subir
+                        </button>
+                        <input type="file" id="projectInput" multiple style="display: none;">
+                    </div>
+                    
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-filter me-2"></i>Categorías
+                    </h5>
+                    <div class="category-filters d-flex flex-column gap-2">
+                        <button class="btn cyber-btn-sm cyber-btn-outline active" onclick="filterProjects('all')">
+                            <i class="fas fa-th me-2"></i>Todos
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('android')">
+                            <i class="fab fa-android me-2"></i>Android
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('web')">
+                            <i class="fas fa-globe me-2"></i>Web
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('desktop')">
+                            <i class="fas fa-desktop me-2"></i>Desktop
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('embedded')">
+                            <i class="fas fa-microchip me-2"></i>Embedded
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('circuit')">
+                            <i class="fas fa-project-diagram me-2"></i>Circuitos
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido Central -->
+            <div class="col-lg-8">
+                <!-- Grid de proyectos -->
+                <div id="projectGrid" class="row">
+                    <!-- Los proyectos se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Sidebar Derecho -->
+            <div class="col-lg-2 right-sidebar">
+                <div class="sidebar-content">
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-info-circle me-2"></i>Información
+                    </h5>
+                    <div class="cyber-card p-3">
+                        <p class="cyber-text" style="font-size: 0.9rem;">
+                            Sube tus códigos fuente, diagramas y proyectos para mostrar tu trabajo.
+                        </p>
+                        <p class="cyber-text" style="font-size: 0.9rem;">
+                            Formatos soportados: .java, .cs, .html, .css, .js, .cpp, .c, .ino, .pdf, .dwg, .zip
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Ivan TEW. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript principal -->
+    <script src="main-script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Proyectos - Ivan TEW</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="styles-proyectos.css">
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-trail"></div>
+    
+    <!-- Partículas de fondo -->
+    <div class="particles-container"></div>
+    
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top">
+        <div class="container">
+            <a class="navbar-brand cyber-brand" href="index.html">
+                <i class="fas fa-code me-2"></i>PROYECTOS TEW
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="laboratorios.html">
+                            <i class="fas fa-flask me-1"></i>Laboratorios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="instaladores.html">
+                            <i class="fas fa-download me-1"></i>Instaladores
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link active" href="proyectos.html">
+                            <i class="fas fa-code me-1"></i>Proyectos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="videos.html">
+                            <i class="fas fa-video me-1"></i>Videos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="cyber-grid"></div>
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">MIS PROYECTOS</h1>
+                    <p class="hero-description">Códigos, diagramas y desarrollos tecnológicos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <div class="container-fluid section-padding">
+        <div class="row">
+            <!-- Sidebar Izquierdo -->
+            <div class="col-lg-2 left-sidebar">
+                <div class="sidebar-content">
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-plus me-2"></i>Subir Proyecto
+                    </h5>
+                    <div id="projectDropZone" class="drop-zone-small text-center p-3 mb-3">
+                        <i class="fas fa-upload" style="font-size: 2rem; color: var(--project-primary); opacity: 0.7;"></i>
+                        <p class="cyber-text mt-2" style="font-size: 0.9rem;">Arrastra proyectos aquí</p>
+                        <button class="btn cyber-btn-sm cyber-btn-primary" onclick="addProject()">
+                            <i class="fas fa-plus me-1"></i>Subir
+                        </button>
+                        <input type="file" id="projectInput" multiple style="display: none;">
+                    </div>
+                    
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-filter me-2"></i>Categorías
+                    </h5>
+                    <div class="category-filters d-flex flex-column gap-2">
+                        <button class="btn cyber-btn-sm cyber-btn-outline active" onclick="filterProjects('all')">
+                            <i class="fas fa-th me-2"></i>Todos
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('android')">
+                            <i class="fab fa-android me-2"></i>Android
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('web')">
+                            <i class="fas fa-globe me-2"></i>Web
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('desktop')">
+                            <i class="fas fa-desktop me-2"></i>Desktop
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('embedded')">
+                            <i class="fas fa-microchip me-2"></i>Embedded
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterProjects('circuit')">
+                            <i class="fas fa-project-diagram me-2"></i>Circuitos
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido Central -->
+            <div class="col-lg-8">
+                <!-- Grid de proyectos -->
+                <div id="projectGrid" class="row">
+                    <!-- Los proyectos se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Sidebar Derecho -->
+            <div class="col-lg-2 right-sidebar">
+                <div class="sidebar-content">
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-info-circle me-2"></i>Información
+                    </h5>
+                    <div class="cyber-card p-3">
+                        <p class="cyber-text" style="font-size: 0.9rem;">
+                            Sube tus códigos fuente, diagramas y proyectos para mostrar tu trabajo.
+                        </p>
+                        <p class="cyber-text" style="font-size: 0.9rem;">
+                            Formatos soportados: .java, .cs, .html, .css, .js, .cpp, .c, .ino, .pdf, .dwg, .zip
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Ivan TEW. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript principal -->
+    <script src="main-script.js"></script>
+</body>
+</html>

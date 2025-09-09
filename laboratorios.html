@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorios TEW - Ivan TEW</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="styles-laboratorios.css">
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-trail"></div>
+    
+    <!-- Partículas de fondo -->
+    <div class="particles-container"></div>
+    
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg cyber-nav fixed-top">
+        <div class="container">
+            <a class="navbar-brand cyber-brand" href="index.html">
+                <i class="fas fa-flask me-2"></i>LABORATORIOS TEW
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link active" href="laboratorios.html">
+                            <i class="fas fa-flask me-1"></i>Laboratorios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="instaladores.html">
+                            <i class="fas fa-download me-1"></i>Instaladores
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="proyectos.html">
+                            <i class="fas fa-code me-1"></i>Proyectos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cyber-link" href="videos.html">
+                            <i class="fas fa-video me-1"></i>Videos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="cyber-grid"></div>
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">LABORATORIOS TEW</h1>
+                    <p class="hero-description">Sistema avanzado de gestión de archivos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <div class="container-fluid section-padding">
+        <div class="row">
+            <!-- Sidebar Izquierdo -->
+            <div class="col-lg-2 left-sidebar">
+                <div class="sidebar-content">
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-filter me-2"></i>Filtros
+                    </h5>
+                    <div class="filter-buttons d-flex flex-column gap-2">
+                        <button class="btn cyber-btn-sm cyber-btn-outline active" onclick="filterFiles('all')">
+                            <i class="fas fa-th me-2"></i>Todos
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterFiles('image')">
+                            <i class="fas fa-image me-2"></i>Imágenes
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterFiles('document')">
+                            <i class="fas fa-file-alt me-2"></i>Documentos
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterFiles('video')">
+                            <i class="fas fa-video me-2"></i>Videos
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterFiles('audio')">
+                            <i class="fas fa-music me-2"></i>Audio
+                        </button>
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="filterFiles('code')">
+                            <i class="fas fa-code me-2"></i>Código
+                        </button>
+                    </div>
+                    
+                    <hr class="my-4" style="border-color: rgba(0, 255, 255, 0.3);">
+                    
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-search me-2"></i>Buscar
+                    </h5>
+                    <input type="text" id="searchInput" class="form-control cyber-input" placeholder="Buscar archivos...">
+                </div>
+            </div>
+
+            <!-- Contenido Central -->
+            <div class="col-lg-8">
+                <!-- Zona de subida -->
+                <div class="cyber-card mb-4">
+                    <div class="card-body">
+                        <div id="dropZone" class="drop-zone text-center p-5">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 4rem; color: var(--lab-primary); opacity: 0.7;"></i>
+                            <h4 class="cyber-title mt-3">Arrastra archivos aquí</h4>
+                            <p class="cyber-text">O haz clic para seleccionar archivos</p>
+                            <button class="btn cyber-btn-primary mt-3" onclick="addFile()">
+                                <i class="fas fa-plus me-2"></i>Seleccionar Archivos
+                            </button>
+                            <input type="file" id="fileInput" multiple style="display: none;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de archivos -->
+                <div id="fileGrid" class="row">
+                    <!-- Los archivos se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Sidebar Derecho -->
+            <div class="col-lg-2 right-sidebar">
+                <div class="sidebar-content">
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-chart-bar me-2"></i>Estadísticas
+                    </h5>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Archivos</span>
+                            <span class="stat-number" id="totalFiles">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Espacio Usado</span>
+                            <span class="stat-number" id="totalSize">0 MB</span>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4" style="border-color: rgba(0, 255, 255, 0.3);">
+                    
+                    <h5 class="cyber-subtitle">
+                        <i class="fas fa-tools me-2"></i>Acciones
+                    </h5>
+                    <div class="d-flex flex-column gap-2">
+                        <button class="btn cyber-btn-sm cyber-btn-outline" onclick="clearAllFiles()">
+                            <i class="fas fa-trash me-2"></i>Limpiar Todo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para ver archivos -->
+    <div class="modal fade cyber-modal" id="fileModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title cyber-title" id="fileModalTitle">Archivo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="fileModalBody">
+                    <!-- Contenido del archivo -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="cyber-footer text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Ivan TEW. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript principal -->
+    <script src="main-script.js"></script>
+</body>
+</html>
